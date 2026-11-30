@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Олександр Дмитрович Рогатинович">
+    <meta name="description" content="Лабораторна робота №8. Растрові рисунки на Canvas">
+    <meta name="keywords" content="Canvas, JavaScript, графіка, трансформація, FreshDrink">
+    <title>FreshDrink — Лабораторна робота №8 (Canvas)</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .canvas-page {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .canvas-card {
+            background: white;
+            border: 1px solid #c8ddce;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .canvas-card button {
+            padding: 9px 16px;
+            border-radius: 6px;
+            background: #218c52;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .canvas-card button:hover {
+            background: #166b3c;
+        }
+
+        .canvas-card button.reset-btn {
+            background: #4b5563;
+        }
+
+        .canvas-card button.reset-btn:hover {
+            background: #374151;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #9ca3af;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: pointer;
+        }
+
+        .status-box {
+            margin-top: 12px;
+            background: #eef7f0;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1f2937;
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="header">
+    <h1>FreshDrink</h1>
+    <p>Свіжість у кожному ковтку!</p>
+</header>
+
+<nav id="navigation">
+    <a href="index.html">Головна</a>
+    <a href="company.html">Підприємство</a>
+    <a href="news.html">Новини</a>
+    <a href="menu.html">Асортимент</a>
+    <a href="lists.html">Списки</a>
+    <a href="table.html">Таблиця</a>
+    <a href="form.html">Форма</a>
+    <a href="media.html">SVG</a>
+    <a href="javascript.html">JavaScript</a>
+    <a class="active" href="canvas.html">Canvas</a>
+</nav>
+
+<main id="content">
+    <section class="page canvas-page">
+
+        <h2>Лабораторна робота №8</h2>
+        <h3>Розробка веб-сторінок з растровими рисунками (Canvas)</h3>
+
+        <p>
+            На полотні побудовано групу геометричних фігур за мотивами лабораторної роботи №6.
+            При натисканні кнопки або кліку по полотну частина фігур переміщується та трансформується.
+        </p>
+
+        <div class="canvas-card">
+            <div class="controls">
+                <button id="transformBtn" type="button">Перемістити та трансформувати</button>
+                <button id="resetBtn" class="reset-btn" type="button">Скинути стан</button>
+            </div>
+
+            <canvas id="figureCanvas" width="600" height="360">
+                Ваш браузер не підтримує елемент canvas.
+            </canvas>
+
+            <p id="canvasStatus" class="status-box">
+                Крок трансформації: 0 | Натисніть кнопку або клікніть по полотну.
+            </p>
+        </div>
+
+    </section>
+</main>
+
+<footer id="footer">
+    <p>© 2026 FreshDrink</p>
+</footer>
+
+<script>
+    const canvas = document.getElementById("figureCanvas");
+    const ctx = canvas.getContext("2d");
+    const statusEl = document.getElementById("canvasStatus");
+
+    const originX = 130;
+    const originY = 180;
+
+    const initialState = {
+        dx: 0,
+        dy: 0,
+        headAngle: 0,
+        legScale: 1,
+        step: 0
+    };
+
+    let state = { ...initialState };
+
+    function drawAxes() {
+        ctx.save();
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 2;
+        ctx.fillStyle = "#111827";
+        ctx.font = "13px Arial";
+
+        // Вісь X
+        ctx.beginPath();
+        ctx.moveTo(40, originY);
+        ctx.lineTo(540, originY);
+        ctx.lineTo(530, originY - 5);
+        ctx.moveTo(540, originY);
+        ctx.lineTo(530, originY + 5);
+        ctx.stroke();
+
+        // Вісь Y
+        ctx.beginPath();
+        ctx.moveTo(originX, 320);
+        ctx.lineTo(originX, 30);
+        ctx.lineTo(originX - 5, 40);
+        ctx.moveTo(originX, 30);
+        ctx.lineTo(originX + 5, 40);
+        ctx.stroke();
+
+        ctx.fillText("0", originX - 14, originY + 16);
+        ctx.fillText("X", 546, originY + 5);
+        ctx.fillText("Y", originX + 10, 34);
+
+        for (let i = 1; i <= 6; i++) {
+            const px = originX + i * 35;
+            ctx.beginPath();
+            ctx.moveTo(px, originY - 4);
+            ctx.lineTo(px, originY + 4);
+            ctx.stroke();
+            ctx.fillText(String(i), px - 4, originY + 16);
+        }
+
+        for (let j = -2; j <= 3; j++) {
+            if (j === 0) continue;
+            const py = originY - j * 30;
+            ctx.beginPath();
+            ctx.moveTo(originX - 4, py);
+            ctx.lineTo(originX + 4, py);
+            ctx.stroke();
+            ctx.fillText(String(j), originX - 20, py + 4);
+        }
+
+        ctx.restore();
+    }
+
+    function drawFigures() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawAxes();
+
+        const baseHeadX = 210 + state.dx;
+        const baseHeadY = 145 + state.dy;
+
+        // 1. Голова та очі (трансформуються: поворот і зсув)
+        ctx.save();
+        ctx.translate(baseHeadX, baseHeadY);
+        ctx.rotate(state.headAngle);
+
+        ctx.fillStyle = "#2563eb";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1.5;
+
+        // Бокові квадрати голови
+        ctx.beginPath();
+        ctx.rect(-75, -25, 25, 25);
+        ctx.rect(50, -25, 25, 25);
+        ctx.fill();
+        ctx.stroke();
+
+        // Еліпс голови
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 48, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Очі
+        ctx.beginPath();
+        ctx.arc(-30, -40, 11, 0, Math.PI * 2);
+        ctx.arc(30, -40, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+
+        // 2. Тулуб та бокові елементи (переміщуються разом із dx, dy)
+        ctx.save();
+        ctx.translate(state.dx, state.dy);
+        ctx.fillStyle = "#1d4ed8";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+        ctx.rect(185, 173, 50, 28);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(185, 187, 11, 14, 0, 0, Math.PI * 2);
+        ctx.ellipse(235, 187, 11, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Ноги (переміщуються та масштабуються)
+        ctx.save();
+        ctx.translate(165 + state.dx, 201 + state.dy);
+        ctx.scale(1, state.legScale);
+
+        ctx.fillStyle = "#1e40af";
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+        ctx.rect(0, 0, 24, 28);
+        ctx.rect(70, 0, 24, 28);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+    }
+
+    function transformFigures() {
+        state.step += 1;
+        state.dx = (state.dx + 25) % 220;
+        state.dy = Math.sin(state.step) * 14;
+        state.headAngle += 0.18;
+        state.legScale = state.step % 2 === 0 ? 1 : 1.25;
+
+        drawFigures();
+        statusEl.textContent =
+            `Крок трансформації: ${state.step} | Зсув X: ${state.dx} px, нахил голови: ${state.headAngle.toFixed(2)} рад, масштаб ніг: ${state.legScale}`;
+    }
+
+    function resetFigures() {
+        state = { ...initialState };
+        drawFigures();
+        statusEl.textContent = "Крок трансформації: 0 | Початковий стан відновлено.";
+    }
+
+    document.getElementById("transformBtn").addEventListener("click", transformFigures);
+    canvas.addEventListener("click", transformFigures);
+    document.getElementById("resetBtn").addEventListener("click", resetFigures);
+
+    drawFigures();
+</script>
+
+</body>
+</html>
