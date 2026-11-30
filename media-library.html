@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Олександр Дмитрович Рогатинович">
+    <meta name="description" content="Бібліотека аудіо- та відеоресурсів FreshDrink">
+    <meta name="keywords" content="аудіо, відео, audio, video, source, form, FreshDrink">
+    <title>FreshDrink — Бібліотека аудіо та відео</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .library-page {
+            padding: 20px;
+        }
+
+        .media-card {
+            background: #ffffff;
+            border: 1px solid #c8ddce;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .media-card h3 {
+            margin-top: 0;
+        }
+
+        .menu-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .menu-form select,
+        .menu-form input[type="button"],
+        .menu-form button {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #9ca3af;
+            font-size: 14px;
+        }
+
+        .menu-form button,
+        .menu-form input[type="button"] {
+            background: #218c52;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+        }
+
+        .menu-form button:hover,
+        .menu-form input[type="button"]:hover {
+            background: #166b3c;
+        }
+
+        figure {
+            margin: 14px 0 0 0;
+        }
+
+        audio,
+        video {
+            width: 100%;
+            max-width: 640px;
+            display: block;
+            margin-top: 8px;
+            border-radius: 8px;
+            background: #111827;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .result-box {
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #eef7f0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1f2937;
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="header">
+    <h1>FreshDrink</h1>
+    <p>Свіжість у кожному ковтку!</p>
+</header>
+
+<nav id="navigation">
+    <a href="index.html">Головна</a>
+    <a href="company.html">Підприємство</a>
+    <a href="news.html">Новини</a>
+    <a href="menu.html">Асортимент</a>
+    <a href="lists.html">Списки</a>
+    <a href="table.html">Таблиця</a>
+    <a href="form.html">Форма</a>
+    <a href="media.html">SVG</a>
+    <a href="javascript.html">JavaScript</a>
+    <a href="canvas.html">Canvas</a>
+    <a class="active" href="media-library.html">Медіатека</a>
+</nav>
+
+<main id="content">
+    <section class="page library-page">
+
+        <h2>Бібліотека аудіо- та відеоресурсів</h2>
+        <p>
+            Оберіть трек або відеоролик у меню форми, щоб перемкнути відтворення у плеєрі.
+        </p>
+
+        <!-- 1. Меню аудіобібліотеки через форму -->
+        <div class="media-card" id="audioSection">
+            <h3>1. Аудіотека FreshDrink</h3>
+
+            <form id="audioMenuForm" name="audioMenuForm" action="#" accept-charset="UTF-8" class="menu-form" onsubmit="return false;">
+                <label for="audioSelect">Аудіозапис:</label>
+                <select id="audioSelect" name="audioSelect" class="media-select" onchange="selectAudio()">
+                    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" selected>FreshDrink — Енергійний трек №1</option>
+                    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">FreshDrink — Релакс-трек №2</option>
+                    <option value="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">FreshDrink — Ритмічний трек №3</option>
+                </select>
+
+                <button type="button" onclick="selectAudio()">Відтворити аудіо</button>
+            </form>
+
+            <figure>
+                <audio id="audioPlayer" controls preload="metadata">
+                    <source id="audioSourceMp3" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Ваш браузер не підтримує елемент &lt;audio&gt;.
+                    <a href="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Завантажити аудіофайл</a>.
+                </audio>
+                <figcaption id="audioCaption">Поточний трек: FreshDrink — Енергійний трек №1</figcaption>
+            </figure>
+        </div>
+
+        <!-- 2. Меню відеобібліотеки через форму -->
+        <div class="media-card" id="videoSection">
+            <h3>2. Відеотека FreshDrink</h3>
+
+            <form id="videoMenuForm" name="videoMenuForm" action="#" accept-charset="UTF-8" class="menu-form" onsubmit="return false;">
+                <label for="videoSelect">Відеоролик:</label>
+                <select id="videoSelect" name="videoSelect" class="media-select" onchange="selectVideo()">
+                    <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" selected>Big Buck Bunny (MP4)</option>
+                    <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4">Elephants Dream (MP4)</option>
+                    <option value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4">For Bigger Blazes (MP4)</option>
+                </select>
+
+                <button type="button" onclick="selectVideo()">Відтворити відео</button>
+            </form>
+
+            <figure>
+                <video id="videoPlayer" width="640" height="360" controls preload="metadata">
+                    <source id="videoSourceMp4" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                    <source id="videoSourceWebm" src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type='video/mp4'>
+                    Ваш браузер не підтримує елемент &lt;video&gt;.
+                    <a href="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4">Завантажити відеофайл</a>.
+                </video>
+                <figcaption id="videoCaption">Поточне відео: Big Buck Bunny (MP4)</figcaption>
+            </figure>
+        </div>
+
+        <!-- 3. Перевірка підтримки відеоформатів у браузері -->
+        <div class="media-card" id="supportSection">
+            <h3>3. Перевірка підтримки відео у браузері</h3>
+
+            <form id="checkForm" name="checkForm" action="#" accept-charset="UTF-8" class="menu-form" onsubmit="return false;">
+                <input type="button" value="Перевірити підтримку відео" onclick="checkVideoSupport()">
+            </form>
+
+            <div id="checkVideoResult" class="result-box">
+                Натисніть кнопку для перевірки підтримки MP4 (H.264) та WebM (VP8).
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<footer id="footer">
+    <p>© 2026 FreshDrink</p>
+</footer>
+
+<script>
+    function selectAudio() {
+        const select = document.getElementById("audioSelect");
+        const audio = document.getElementById("audioPlayer");
+        const video = document.getElementById("videoPlayer");
+        const caption = document.getElementById("audioCaption");
+
+        const chosenValue = select.value;
+        const chosenText = select.options[select.selectedIndex].text;
+
+        video.pause();
+        audio.src = chosenValue;
+        audio.load();
+        audio.play().catch(() => {});
+
+        caption.textContent = "Поточний трек: " + chosenText;
+    }
+
+    function selectVideo() {
+        const select = document.getElementById("videoSelect");
+        const audio = document.getElementById("audioPlayer");
+        const video = document.getElementById("videoPlayer");
+        const caption = document.getElementById("videoCaption");
+
+        const chosenValue = select.value;
+        const chosenText = select.options[select.selectedIndex].text;
+
+        audio.pause();
+        video.src = chosenValue;
+        video.load();
+        video.play().catch(() => {});
+
+        caption.textContent = "Поточне відео: " + chosenText;
+    }
+
+    function checkVideoSupport() {
+        const resultEl = document.getElementById("checkVideoResult");
+        const testVideo = document.createElement("video");
+
+        if (!testVideo.canPlayType) {
+            resultEl.textContent = "Браузер не підтримує перевірку відеоформатів HTML5.";
+            return;
+        }
+
+        const mp4Support = testVideo.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"') || "не підтримується";
+        const webmSupport = testVideo.canPlayType('video/webm; codecs="vp8, vorbis"') || "не підтримується";
+        const oggSupport = testVideo.canPlayType('video/ogg; codecs="theora, vorbis"') || "не підтримується";
+
+        resultEl.innerHTML =
+            "<b>MP4 (H.264 + AAC):</b> " + mp4Support + "<br>" +
+            "<b>WebM (VP8 + Vorbis):</b> " + webmSupport + "<br>" +
+            "<b>Ogg (Theora + Vorbis):</b> " + oggSupport;
+    }
+</script>
+
+</body>
+</html>
